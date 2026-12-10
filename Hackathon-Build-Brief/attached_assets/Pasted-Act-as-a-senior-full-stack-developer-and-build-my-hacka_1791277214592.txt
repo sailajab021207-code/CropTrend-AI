@@ -1,0 +1,508 @@
+Act as a senior full-stack developer and build my hackathon project.
+
+PROJECT NAME:
+CropTrend AI
+
+PROBLEM STATEMENT:
+Build a platform that displays historical crop prices and predicts possible future price trends using available market data.
+
+IMPORTANT:
+Build this as a SIMPLE, COMPLETE, WORKING MVP.
+Use minimum possible Replit Agent credits.
+Do not add unnecessary features.
+Do not over-engineer.
+Do not repeatedly rewrite working code.
+First inspect the existing Replit project and reuse anything useful.
+
+==================================================
+TECH STACK — MUST FOLLOW
+==================================================
+
+Development:
+- Replit Agent
+
+Frontend:
+- React.js with Vite
+- React Router
+- Tailwind CSS
+- Lucide React icons
+- Fetch API or Axios
+- Recharts for charts
+
+Backend:
+- Node.js
+- Express.js
+- JWT authentication
+- bcrypt
+- Zod validation
+
+Database:
+- PostgreSQL
+- Use Replit PostgreSQL if available.
+- Do not add another database unless necessary.
+
+Generative AI:
+- Google Gemini API
+- @google/genai
+- Gemini must ONLY be called from the backend.
+
+Deployment:
+- Make the application compatible with Replit Deployments.
+
+==================================================
+APPLICATION GOAL
+==================================================
+
+The application should allow a user to:
+
+1. Register/login.
+2. View historical crop prices.
+3. Filter prices by crop and market.
+4. View historical prices using a line chart.
+5. Add, edit and delete crop price records.
+6. Ask Gemini to predict the possible future price trend.
+7. View the AI prediction.
+8. Save predictions in the database.
+9. View previous predictions.
+
+Keep the UI clean, modern and responsive.
+
+==================================================
+AUTHENTICATION
+==================================================
+
+Implement:
+
+POST /api/auth/register
+POST /api/auth/login
+GET /api/auth/me
+
+Requirements:
+- Registration with name, email and password.
+- Hash passwords using bcrypt.
+- Login returns JWT.
+- Protect private routes with JWT middleware.
+- Logout on frontend by removing the stored token.
+- Never store plain-text passwords.
+
+==================================================
+DATABASE
+==================================================
+
+Create these tables:
+
+users:
+- id
+- name
+- email
+- password_hash
+- created_at
+
+crop_prices:
+- id
+- user_id
+- crop_name
+- market
+- location
+- price
+- unit
+- date
+- created_at
+- updated_at
+
+predictions:
+- id
+- user_id
+- crop_name
+- market
+- trend
+- confidence
+- predicted_price
+- time_horizon
+- summary
+- factors
+- created_at
+
+Use proper foreign keys.
+
+IMPORTANT:
+Each user must only be able to access their own crop price records and predictions.
+
+==================================================
+CROP PRICE CRUD
+==================================================
+
+Create these APIs:
+
+GET    /api/prices
+POST   /api/prices
+PUT    /api/prices/:id
+DELETE /api/prices/:id
+
+Each crop price record contains:
+
+- cropName
+- market
+- location
+- price
+- unit
+- date
+
+Use Zod validation.
+
+Example:
+
+Crop: Tomato
+Market: Bowenpally
+Location: Hyderabad
+Price: 2800
+Unit: ₹/quintal
+Date: 2026-10-01
+
+==================================================
+DASHBOARD
+==================================================
+
+Create a protected /dashboard page.
+
+Dashboard should contain:
+
+HEADER:
+- CropTrend AI
+- User name
+- Logout button
+
+FILTER SECTION:
+- Crop dropdown
+- Market dropdown
+
+HISTORICAL PRICE SECTION:
+- Recharts line chart
+- X axis = date
+- Y axis = price
+- Show selected crop's historical prices.
+
+PRICE TABLE:
+- Date
+- Crop
+- Market
+- Location
+- Price
+- Edit
+- Delete
+
+ADD PRICE:
+Provide a simple form/modal to add a new crop price.
+
+EDIT:
+Allow editing an existing price record.
+
+DELETE:
+Allow deleting a price record.
+
+==================================================
+AI PRICE PREDICTION
+==================================================
+
+Add a button:
+
+"Predict Future Trend"
+
+When clicked:
+
+Frontend sends:
+- selected crop
+- selected market
+- historical price records
+
+to:
+
+POST /api/predictions
+
+Backend should:
+1. Authenticate user.
+2. Validate request using Zod.
+3. Send the relevant historical data to Gemini.
+4. Ask Gemini to estimate the possible short-term price trend.
+5. Force structured JSON output.
+6. Validate Gemini output using Zod.
+7. Save the prediction in PostgreSQL.
+8. Return the prediction to frontend.
+
+DO NOT call Gemini from React.
+
+DO NOT expose GEMINI_API_KEY in frontend.
+
+==================================================
+GEMINI RESPONSE
+==================================================
+
+Gemini must return ONLY JSON in this structure:
+
+{
+  "trend": "Rising",
+  "confidence": 85,
+  "predictedPrice": 3100,
+  "timeHorizon": "Short-term",
+  "summary": "Historical prices show an increasing trend.",
+  "factors": [
+    "Recent price movement",
+    "Historical trend",
+    "Market price variation"
+  ]
+}
+
+Allowed trend values:
+
+- Rising
+- Falling
+- Stable
+
+Confidence:
+0-100
+
+Clearly display:
+
+"AI-based estimate — not a guaranteed future price."
+
+Do not present the AI prediction as certain.
+
+==================================================
+GEMINI SYSTEM INSTRUCTION
+==================================================
+
+Use a short backend system instruction:
+
+"You are an agricultural market trend assistant. Analyze historical crop price data and estimate the likely short-term price trend. Do not claim certainty. Return only valid JSON matching the required schema."
+
+Do not send unnecessary information to Gemini.
+
+==================================================
+ENVIRONMENT VARIABLES
+==================================================
+
+Use environment variables:
+
+DATABASE_URL=
+GEMINI_API_KEY=
+JWT_SECRET=
+
+Create:
+
+.env.example
+
+with placeholders only.
+
+NEVER put real API keys in frontend code.
+
+NEVER commit .env.
+
+==================================================
+SAMPLE DATA
+==================================================
+
+Seed a small dataset so the application can be demonstrated immediately.
+
+Use these crops:
+
+- Tomato
+- Rice
+- Onion
+
+Use a few markets and approximately 10 historical records for each crop.
+
+Clearly identify this as DEMO/SAMPLE DATA.
+
+Do NOT claim the sample data is live government market data.
+
+==================================================
+UI DESIGN
+==================================================
+
+Create a professional but simple agricultural dashboard.
+
+Use:
+
+- React
+- Tailwind CSS
+- Lucide icons
+- Recharts
+
+Design should include:
+
+- Clean navigation
+- Cards
+- Tables
+- Line chart
+- Forms
+- Loading states
+- Error messages
+- Empty states
+- Responsive layout
+
+Do NOT spend development credits on:
+
+- Complex animations
+- 3D graphics
+- Maps
+- Chatbots
+- Notifications
+- Weather APIs
+- Payment systems
+- Admin panels
+- Social features
+- Unnecessary landing-page sections
+
+Focus on the core problem.
+
+==================================================
+SECURITY
+==================================================
+
+Implement:
+
+- bcrypt password hashing
+- JWT authentication
+- Protected routes
+- Zod validation
+- Backend-only Gemini API calls
+- Environment variables
+- User-specific database access
+- Proper HTTP status codes
+- Basic error handling
+
+Never expose:
+
+GEMINI_API_KEY
+DATABASE_URL
+JWT_SECRET
+
+to the frontend.
+
+==================================================
+PROJECT STRUCTURE
+==================================================
+
+Prefer a simple structure such as:
+
+/client
+  /src
+    /components
+    /pages
+    /services
+    App.jsx
+    main.jsx
+
+/server
+  /routes
+  /middleware
+  /services
+  /db
+  server.js
+
+Do not create unnecessary folders.
+
+==================================================
+README
+==================================================
+
+Create a concise README containing:
+
+1. Project name
+2. Problem statement
+3. Features
+4. Tech stack
+5. Architecture
+6. Database schema
+7. Gemini AI workflow
+8. Environment variables
+9. Local setup
+10. Deployment instructions
+
+==================================================
+HACKATHON REQUIREMENTS
+==================================================
+
+Make sure the final project demonstrates:
+
+- User authentication
+- Protected dashboard
+- CRUD operations
+- PostgreSQL persistence
+- Search/filter
+- REST APIs
+- Zod validation
+- Backend-only Gemini integration
+- Structured JSON AI output
+- Secure API key handling
+- Responsive UI
+- Deployment readiness
+
+==================================================
+CREDIT-SAVING INSTRUCTIONS
+==================================================
+
+IMPORTANT:
+
+1. Inspect the existing project before changing anything.
+2. Reuse existing files and dependencies.
+3. Do not rebuild working components.
+4. Implement the minimum viable version first.
+5. Run the application after implementation.
+6. Fix only actual errors.
+7. Do not make unnecessary refactors.
+8. Do not add features not requested here.
+9. Do not repeatedly redesign the UI.
+10. Keep Gemini prompts short.
+11. Use sample database data instead of integrating external market APIs.
+12. Complete the core workflow before improving styling.
+
+CORE WORKFLOW:
+
+Login
+→ Dashboard
+→ Select Crop/Market
+→ View Historical Prices
+→ Add/Edit/Delete Price
+→ View Chart
+→ Predict Future Trend
+→ Gemini Backend
+→ Structured JSON
+→ Save Prediction
+→ Display Prediction
+
+Do not proceed into optional features until this entire workflow works.
+
+==================================================
+FINAL CHECK
+==================================================
+
+Before finishing:
+
+- Test registration.
+- Test login.
+- Test protected dashboard.
+- Test adding price.
+- Test editing price.
+- Test deleting price.
+- Test filtering.
+- Test historical chart.
+- Test Gemini prediction.
+- Test saving prediction.
+- Test previous predictions.
+- Check that API keys are not exposed.
+- Check that users cannot access another user's records.
+- Check production build.
+
+Then give me a concise report containing:
+
+1. What was built
+2. Files created/modified
+3. Database setup
+4. Environment variables required
+5. How to run
+6. How to deploy on Replit
+7. Any remaining errors
+
+Do not add unnecessary features.
+Prioritize a fully working application over visual complexity.

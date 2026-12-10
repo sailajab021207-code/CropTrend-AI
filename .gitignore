@@ -1,0 +1,13 @@
+# Build output & dependencies
+node_modules/
+dist/
+*.tsbuildinfo
+.tsbuildinfo
+
+# Local deployment tooling data (embedded PostgreSQL)
+local-dev/node_modules/
+local-dev/data/
+
+# Secrets
+.env
+.env.local
