@@ -8,6 +8,9 @@ dist/
 local-dev/node_modules/
 local-dev/data/
 
+# Vercel CLI local state
+.vercel/
+
 # Secrets
 .env
 .env.local

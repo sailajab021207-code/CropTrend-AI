@@ -1,13 +1,10 @@
 import app from "./app";
 import { logger } from "./lib/logger";
 
-const rawPort = process.env["PORT"];
-
-if (!rawPort) {
-  throw new Error(
-    "PORT environment variable is required but was not provided.",
-  );
-}
+// Replit and `vercel dev` inject PORT; the fallback keeps the server
+// startable on hosts that route to the listener without one (Vercel
+// captures app.listen() and ignores the port value).
+const rawPort = process.env["PORT"] ?? "8080";
 
 const port = Number(rawPort);
 
@@ -23,3 +20,7 @@ app.listen(port, (err) => {
 
   logger.info({ port }, "Server listening");
 });
+
+// Vercel's Express runtime accepts either the app.listen() pattern above
+// or a default-exported app; exporting both keeps every host happy.
+export default app;

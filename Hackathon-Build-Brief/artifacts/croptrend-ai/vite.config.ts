@@ -71,9 +71,14 @@ export default defineConfig({
     allowedHosts: true,
     // Local deployment: the browser only talks to this origin, so proxy the
     // API to the Express server (Replit used a path router for this).
+    // Under `vercel dev`, API_SERVER_URL is injected from the api-server
+    // service binding and takes precedence over the localhost fallback.
     proxy: {
       '/api': {
-        target: process.env.API_PROXY_TARGET ?? 'http://127.0.0.1:8080',
+        target:
+          process.env.API_SERVER_URL ??
+          process.env.API_PROXY_TARGET ??
+          'http://127.0.0.1:8080',
         changeOrigin: true,
       },
     },
